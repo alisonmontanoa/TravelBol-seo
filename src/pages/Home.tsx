@@ -1,99 +1,92 @@
-import Button from "../components/Button";
-import Card from "../components/Card";
+import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
+import travel from "../assets/travel.jpg";
 
-// Importar imgs
-import laptop from "../assets/images/laptop.jpg";
-import phone from "../assets/images/phone.jpg";
-import headphones from "../assets/images/headphones.jpg";
-
-import { useContext } from "react";
-import { UserContext } from "../context/UserContext";
-
-export default function Home() {
-
-  const { user } = useContext(UserContext);
-
-  let estado = "";
-  if (user.logged) {
-    estado = "Sí";
-  } else {
-    estado = "No";
-  }
-
+function Home() {
   return (
-    <>
-      <h2>Dashboard.</h2>
-      <p>Bienvenido {user.name} - Rol: {user.role}</p>
-      <p>Sesion activa: {user.logged ? "Sí" : "No"}</p>
-      <p>Sesion activa: {estado}</p>
+    <div>
 
+      <Helmet>
 
-      <div className="cards">
+        <title>
+          TravelBol | Destinos Turísticos de Bolivia y el Mundo
+        </title>
 
-        <Card
-          title="Laptop Gamer"
-          description="Ryzen 7 - 64GB RAM"
-          image={laptop}
-          variant="primary"
-        >
-          <Button variant="primary">
-            Comprar
-          </Button>
-        </Card>
+        <meta
+          name="description"
+          content="TravelBol te ayuda a descubrir destinos turísticos nacionales e internacionales. Encuentra paquetes turísticos, hospedaje y asesoramiento para tus vacaciones."
+        />
 
-        <Card
-          title="Smartphone"
-          description="256GB - Camara 108 Mp"
-          image={phone}
-          variant="secondary"
-        >
-          <Button variant="secondary">
-            Ver más
-          </Button>
-        </Card>
+        <meta
+          name="keywords"
+          content="TravelBol, turismo Bolivia, destinos turísticos, paquetes turísticos, vacaciones, viajes"
+        />
 
-        <Card
-          title="Audífonos"
-          description="Con reducción de ruido"
-          image={headphones}
-          variant="danger"
-        >
-          <Button variant="danger">
-            Comprar
-          </Button>
-        </Card>
+        <meta
+          name="author"
+          content="Alison Alejandra Montaño Arias"
+        />
 
+        {/* Open Graph */}
 
-      </div>
+        <meta
+          property="og:title"
+          content="TravelBol | Destinos Turísticos"
+        />
 
-      <div className="cards">
-        <Button variant="primary" size="medium">
-          Guardar
-        </Button>
+        <meta
+          property="og:description"
+          content="Descubre destinos turísticos nacionales e internacionales con TravelBol."
+        />
 
-        <Button variant="secondary" size="small">
-          Cancelar
-        </Button>
+        <meta
+          property="og:image"
+          content={travel}
+        />
 
-        <Button variant="danger" size="large">
-          Eliminar
-        </Button>
+        <meta
+          property="og:type"
+          content="website"
+        />
 
-        <Button disabled>
-          Deshabilitado
-        </Button>
+      </Helmet>
 
-        <Button onClick={() => alert("Click!")}>
-          Acción
-        </Button>
+      <main>
+        <h1>TravelBol</h1>
+      </main>
+      
+      <p>
+        Alison Alejandra Montaño Arias
+      </p>
 
-        <Button variant="primary" size="large" onClick={() => alert("Guardado!")}>
-          <span>💾</span> Guardar
-        </Button>
-        {/* https://www.w3schools.com/charsets/ref_emoji_intro.asp */}
-      </div>
+      <img
+        src={travel}
+        alt="TravelBol, agencia de viajes y destinos turísticos"
+        width="845"
+        height="549"
+      />
 
+      <p>
+        Descubre destinos turísticos nacionales e internacionales.
+      </p>
 
-    </>
+      <p>
+        Nuestra agencia ofrece paquetes turísticos,
+        hospedaje y asesoramiento para tus vacaciones.
+      </p>
+
+      <Link to="/destino">
+        Ver destino destacado
+      </Link>
+
+      <br />
+
+      <Link to="/promociones">
+        Ver promociones
+      </Link>
+
+    </div>
   );
 }
+
+export default Home;

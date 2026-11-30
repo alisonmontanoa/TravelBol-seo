@@ -1,43 +1,23 @@
-import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import Layout from "./components/Layout";
-import NotFound from "./pages/NotFound";
+import Home from "./pages/Home";
+import Destino from "./pages/Destino";
+import Promociones from "./pages/Promociones";
 
-import { routes } from "./data/routes";
+import './index.css';
 
-// IMPORTAR
-import { UserProvider } from "./context/UserContext";
-
-export default function App() {
-
+function App() {
   return (
+    <BrowserRouter>
 
-    <UserProvider>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/destino" element={<Destino />} />
+        <Route path="/promociones" element={<Promociones />} />
+      </Routes>
 
-      <BrowserRouter>
-
-        <Routes>
-
-          <Route path="/" element={<Layout />}>
-
-            {routes.map((route, index) => (
-              <Route
-                key={index}
-                index={route.path === "/"}
-                path={route.path === "/" ? undefined : route.path.slice(1)}
-                element={route.element}
-              />
-            ))}
-
-          </Route>
-
-          <Route path="*" element={<NotFound />} />
-
-        </Routes>
-
-      </BrowserRouter>
-
-    </UserProvider>
+    </BrowserRouter>
   );
 }
+
+export default App;
