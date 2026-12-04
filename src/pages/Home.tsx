@@ -1,92 +1,208 @@
+import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
-import travel from "../assets/travel.jpg";
+import { obtenerCursos } from "../services/api";
+import type { Curso } from "../types/Curso";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 
 function Home() {
-  return (
-    <div>
+    const [cursos, setCursos] = useState<Curso[]>([]);
+    const [cargando, setCargando] = useState(true);
+    const [error, setError] = useState("");
 
-      <Helmet>
+    useEffect(() => {
+        cargarCursos();
+    }, []);
 
-        <title>
-          TravelBol | Destinos Turísticos de Bolivia y el Mundo
-        </title>
+    async function cargarCursos() {
+        try {
+            const datos = await obtenerCursos();
+            setCursos(datos);
+        } catch {
+            setError("No se pudieron cargar los cursos.");
+        } finally {
+            setCargando(false);
+        }
+    }
 
-        <meta
-          name="description"
-          content="TravelBol te ayuda a descubrir destinos turísticos nacionales e internacionales. Encuentra paquetes turísticos, hospedaje y asesoramiento para tus vacaciones."
-        />
+    const cursosPublicados = cursos.filter(
+        (curso) => Number(curso.publicado) === 1
+    );
 
-        <meta
-          name="keywords"
-          content="TravelBol, turismo Bolivia, destinos turísticos, paquetes turísticos, vacaciones, viajes"
-        />
+    return (
+        <>
+            <Helmet>
+                {/* SEO principal */}
+                <title>Academia | Cursos de Formación Profesional</title>
 
-        <meta
-          name="author"
-          content="Alison Alejandra Montaño Arias"
-        />
+                <meta
+                    name="description"
+                    content="Descubre los cursos de Academia y desarrolla tus habilidades en desarrollo web, bases de datos, programación, redes y diseño de interfaces."
+                />
 
-        {/* Open Graph */}
+                <meta
+                    name="keywords"
+                    content="Academia, cursos, formación profesional, educación, desarrollo web, React, bases de datos, MySQL, PHP, programación, redes, diseño de interfaces"
+                />
 
-        <meta
-          property="og:title"
-          content="TravelBol | Destinos Turísticos"
-        />
+                <meta
+                    name="author"
+                    content="Sistema Académico"
+                />
 
-        <meta
-          property="og:description"
-          content="Descubre destinos turísticos nacionales e internacionales con TravelBol."
-        />
+                <meta
+                    name="robots"
+                    content="index, follow"
+                />
 
-        <meta
-          property="og:image"
-          content={travel}
-        />
+                <meta
+                    name="language"
+                    content="Spanish"
+                />
 
-        <meta
-          property="og:type"
-          content="website"
-        />
+                {/* Open Graph */}
+                <meta
+                    property="og:title"
+                    content="Academia | Cursos de Formación Profesional"
+                />
 
-      </Helmet>
+                <meta
+                    property="og:description"
+                    content="Conoce nuestra oferta académica y encuentra cursos de formación profesional en diferentes modalidades."
+                />
 
-      <main>
-        <h1>TravelBol</h1>
-      </main>
-      
-      <p>
-        Alison Alejandra Montaño Arias
-      </p>
+                <meta
+                    property="og:type"
+                    content="website"
+                />
 
-      <img
-        src={travel}
-        alt="TravelBol, agencia de viajes y destinos turísticos"
-        width="845"
-        height="549"
-      />
+                <meta
+                    property="og:site_name"
+                    content="Academia"
+                />
 
-      <p>
-        Descubre destinos turísticos nacionales e internacionales.
-      </p>
+                <meta
+                    property="og:locale"
+                    content="es_ES"
+                />
 
-      <p>
-        Nuestra agencia ofrece paquetes turísticos,
-        hospedaje y asesoramiento para tus vacaciones.
-      </p>
+                {/* Datos adicionales */}
+                <meta
+                    name="application-name"
+                    content="Academia"
+                />
 
-      <Link to="/destino">
-        Ver destino destacado
-      </Link>
+                <meta
+                    name="theme-color"
+                    content="#172554"
+                />
+            </Helmet>
 
-      <br />
+            <Header />
 
-      <Link to="/promociones">
-        Ver promociones
-      </Link>
+            <main>
+                <section className="hero" id="inicio">
+                    <div className="hero-content">
+                        <span className="etiqueta">
+                            FORMACIÓN PROFESIONAL
+                        </span>
 
-    </div>
-  );
+                        <h1>
+                            Aprende hoy,
+                            <br />
+                            transforma tu futuro.
+                        </h1>
+
+                        <p>
+                            Desarrolla nuevas habilidades y amplía tus
+                            oportunidades mediante nuestros cursos
+                            académicos.
+                        </p>
+
+                        <a href="#cursos" className="btn-primary">
+                            Explorar cursos
+                        </a>
+                    </div>
+                </section>
+
+                <section
+                    className="cursos-section"
+                    id="cursos"
+                    aria-labelledby="titulo-cursos"
+                >
+                    <div className="section-heading">
+                        <span>NUESTRA OFERTA ACADÉMICA</span>
+
+                        <h2 id="titulo-cursos">
+                            Cursos disponibles
+                        </h2>
+
+                        <p>
+                            Explora nuestros programas de formación.
+                        </p>
+                    </div>
+
+                    {cargando && (
+                        <p className="mensaje" role="status">
+                            Cargando cursos...
+                        </p>
+                    )}
+
+                    {error && (
+                        <p className="mensaje error" role="alert">
+                            {error}
+                        </p>
+                    )}
+
+                    {!cargando && !error && cursosPublicados.length === 0 && (
+                        <p className="mensaje">
+                            No hay cursos disponibles.
+                        </p>
+                    )}
+
+                    {!cargando && !error && cursosPublicados.length > 0 && (
+                        <div className="cursos-grid">
+                            {cursosPublicados.map((curso) => (
+                                <article
+                                    className="curso-card"
+                                    key={curso.id}
+                                >
+                                    <div
+                                        className="curso-icon"
+                                        aria-hidden="true"
+                                    >
+                                        {String(curso.id).padStart(2, "0")}
+                                    </div>
+
+                                    <h3>{curso.nombre}</h3>
+
+                                    <p>{curso.descripcion}</p>
+
+                                    <div className="curso-info">
+                                        <span>
+                                            Duración:
+                                            <strong>
+                                                {curso.duracion_horas} horas
+                                            </strong>
+                                        </span>
+
+                                        <span>
+                                            Modalidad:
+                                            <strong>
+                                                {curso.modalidad}
+                                            </strong>
+                                        </span>
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
+                    )}
+                </section>
+            </main>
+
+            <Footer />
+        </>
+    );
 }
 
 export default Home;
